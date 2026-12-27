@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/images/og-image.png" alt="NEC PREP — Central Website Preview" width="100%">
+  <img src="assets/images/og-image.webp" alt="NEC PREP — Central Website Preview" width="100%">
 </p>
 
 <p align="center">
