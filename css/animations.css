@@ -1,0 +1,151 @@
+/* ==========================================================================
+   NEC PREP — animations.css
+   Keyframes, entrance choreography and scroll-reveal system.
+   All decorative motion is disabled for users who prefer reduced motion.
+   ========================================================================== */
+
+/* ---------- Keyframes ---------- */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+@keyframes riseParticle {
+  0%   { transform: translateY(0) scale(1); opacity: 0; }
+  12%  { opacity: var(--po, 0.5); }
+  80%  { opacity: var(--po, 0.5); }
+  100% { transform: translateY(-440px) scale(0.6); opacity: 0; }
+}
+
+@keyframes glowDrift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(40px, 30px); }
+}
+
+@keyframes pulseDot {
+  0%   { box-shadow: 0 0 0 0 rgba(134, 20, 38, 0.45); }
+  70%  { box-shadow: 0 0 0 10px rgba(134, 20, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(134, 20, 38, 0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 14px 36px rgba(134, 20, 38, 0.4), 0 0 0 6px rgba(213, 170, 67, 0.18); }
+  50%      { box-shadow: 0 14px 36px rgba(134, 20, 38, 0.4), 0 0 0 10px rgba(213, 170, 67, 0.28); }
+}
+
+@keyframes borderFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes loaderPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.08); opacity: 0.85; }
+}
+
+@keyframes loaderSlide {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(420%); }
+}
+
+@keyframes scrollDot {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ---------- Hero entrance choreography ---------- */
+/* Elements use the --d custom property for their stagger delay. */
+html.js .hero-anim { animation: fadeUp 0.85s var(--ease) var(--d, 0s) both; }
+
+/* ---------- Scroll-reveal system ----------
+   Elements with [data-reveal] start hidden only when JS is available
+   (html.js). animations.js adds .revealed via IntersectionObserver. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  will-change: opacity, transform;
+}
+html.js [data-reveal="left"]  { transform: translateX(-36px); }
+html.js [data-reveal="right"] { transform: translateX(36px); }
+html.js [data-reveal="zoom"]  { transform: scale(0.92); }
+html.js [data-reveal].revealed {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* ---------- Back to top / toast transitions handled in style.css ---------- */
+
+/* ---------- Reduced motion ----------
+   Users who prefer reduced animation get an instantly readable page:
+   everything is visible, nothing floats, spins or drifts. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.js .hero-anim { animation: none; opacity: 1; transform: none; }
+
+  .hero-indicators .indicator { animation: none; opacity: 1; transform: none; }
+
+  .orbit,
+  .orbit-2,
+  .particle,
+  .float-badge,
+  .hero-card,
+  .glow-maroon,
+  .glow-gold,
+  .node-central,
+  .ornament-line,
+  .scroll-wheel {
+    animation: none !important;
+  }
+
+  .hero-particles { display: none; }
+
+  html.js .workflow.flow-armed .flow-node,
+  html.js .workflow.flow-armed .flow-chip {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .flow-stem,
+  .flow-split,
+  .flow-drop,
+  .flow-vline { transition: none; }
+}

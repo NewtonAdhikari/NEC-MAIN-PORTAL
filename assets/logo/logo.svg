@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-label="NEC PREP logo">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A51F2D"/>
+      <stop offset="1" stop-color="#65101E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem tile -->
+  <rect x="10" y="14" width="92" height="92" rx="24" fill="url(#tile)"/>
+  <rect x="18" y="22" width="76" height="76" rx="18" fill="none" stroke="#D5AA43" stroke-width="2.4"/>
+  <path d="M56 30 82 60 56 90 30 60Z" fill="none" stroke="#D5AA43" stroke-width="2"/>
+  <path d="M48 76v-28l8 11 8-11v28" fill="none" stroke="#D5AA43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Wordmark -->
+  <text x="122" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold" fill="#65101E" letter-spacing="2">NEC PREP</text>
+  <text x="124" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#B98E2F" letter-spacing="4">LICENCE EXAM PREPARATION</text>
+
+  <!-- Gold ornament underline -->
+  <rect x="124" y="97" width="180" height="2.5" fill="#D5AA43"/>
+  <rect x="150" y="93" width="9" height="9" transform="rotate(45 154.5 97.5)" fill="#D5AA43"/>
+</svg>
